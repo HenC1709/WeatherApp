@@ -1,0 +1,93 @@
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("../assets/instrument-serif.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    --background: #f5f2e9;
+    --surface: #fffcf5;
+    --text: #212a24;
+    --muted: #565f54;
+    --border: #dcd9ca;
+    --accent: #98462b;
+    --forest: #1c4b39;
+    --focus: #98462b;
+    --display: "Instrument Serif", Georgia, serif;
+    --radius: 22px;
+    --shell: 78rem;
+    --gutter: clamp(.8rem, 3.2vw, 2.25rem);
+}
+
+body {
+    min-block-size: 100vh;
+    margin: 0;
+    color: var(--text);
+    background: radial-gradient(ellipse at 84% 0%, #edeee1, transparent 36rem), var(--background);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+:where(h1, h2, p, dl, dd) { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button, input { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: wait; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { color: white; background: var(--forest); }
+
+.shell {
+    inline-size: min(var(--shell), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+}
+
+.wx-icon, [data-icon] > svg { display: inline-block; flex: none; vertical-align: middle; }
+.wx-icon-sun { stroke: #ae531f; }
+.wx-icon-rain { stroke: #346b65; }
+
+.skip-link {
+    position: fixed;
+    z-index: 10;
+    inset: .65rem auto auto .65rem;
+    translate: 0 -200%;
+    box-sizing: border-box;
+    max-inline-size: calc(100% - 1.3rem);
+    padding: .6rem .95rem;
+    border-radius: .5rem;
+    color: white;
+    background: var(--forest);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.skip-link:focus { translate: none; }
+
+.sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .35rem 1.25rem;
+    margin-block-start: clamp(2rem, 5vw, 3.75rem);
+    padding-block: 1.25rem 1.75rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.site-footer a { color: var(--forest); text-underline-offset: .2em; }

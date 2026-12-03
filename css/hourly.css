@@ -1,0 +1,116 @@
+.hourly-card {
+    container: hourly / inline-size;
+    display: flex;
+    flex-direction: column;
+}
+#hourly-forecast {
+    position: relative;
+    overflow-x: auto;
+    margin-block: auto;
+    padding-block-end: .65rem;
+    scrollbar-color: #8d9a85 #efebdf;
+    scroll-snap-type: inline proximity;
+}
+
+.hourly-chart {
+    --hour-width: 4.65rem;
+    --plot-offset: 2.75rem;
+    --plot-height: 7.25rem;
+    position: relative;
+}
+
+@container hourly (min-width: 39rem) {
+    .hourly-chart {
+        --hour-width: 3.25rem;
+        --plot-height: clamp(7.25rem, 24cqi, 10.5rem);
+    }
+}
+
+.hourly-track {
+    display: grid;
+    grid-template-columns: repeat(var(--hour-count), minmax(var(--hour-width), 1fr));
+    min-inline-size: calc(var(--hour-count) * var(--hour-width));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hourly-item {
+    position: relative;
+    display: grid;
+    grid-template-rows: var(--plot-offset) var(--plot-height) minmax(2rem, auto) auto;
+    justify-items: center;
+    align-items: center;
+    border-inline-end: 1px solid #e7e4d9;
+    scroll-snap-align: start;
+}
+
+.hourly-item:last-child { border: 0; }
+.hourly-item--current { border-radius: .75rem; background: #e9efe5; }
+.hourly-item .hourly-time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.hourly-item--current .hourly-time { color: var(--forest); font-weight: 700; }
+.hourly-temperature { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hourly-point-track { position: relative; align-self: stretch; justify-self: stretch; }
+
+.hourly-dot {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: var(--point-y);
+    inset-inline-start: 50%;
+    inline-size: .48rem;
+    block-size: .48rem;
+    translate: -50% -50%;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.hourly-item--current .hourly-dot { background: var(--accent); }
+.hourly-plot {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--plot-offset);
+    inset-inline-start: 0;
+    inline-size: 100%;
+    min-inline-size: calc(var(--hour-count) * var(--hour-width));
+    block-size: var(--plot-height);
+    color: var(--accent);
+    overflow: visible;
+    pointer-events: none;
+}
+
+.hourly-rule { fill: none; stroke: #d2d7c6; stroke-dasharray: 3 4; }
+.hourly-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+
+.hourly-conditions {
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    padding: .35rem .15rem .65rem;
+    color: var(--forest);
+}
+
+.hourly-conditions > svg { inline-size: 1.4rem; block-size: 1.4rem; }
+.hourly-rain { display: inline-flex; align-items: center; gap: .2rem; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.hourly-rain svg { inline-size: .75rem; block-size: .75rem; }
+
+@property --chart-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --chart-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@supports (animation-timeline: scroll(self inline)) and (mask-composite: subtract) {
+    @media (prefers-reduced-motion: no-preference) {
+        #hourly-forecast {
+            --chart-fade: 1.05rem;
+            scroll-padding-inline: var(--chart-fade);
+            mask: linear-gradient(black, black) no-clip subtract,
+                  linear-gradient(90deg, black, transparent) left / var(--chart-fade-start) 100% no-repeat no-clip,
+                  linear-gradient(90deg, transparent, black) right / var(--chart-fade-end) 100% no-repeat no-clip;
+            animation: chart-fade-start linear both, chart-fade-end linear both;
+            animation-timeline: scroll(self inline);
+            animation-range: 0 var(--chart-fade), calc(100% - var(--chart-fade)) 100%;
+        }
+    }
+}
+
+@keyframes chart-fade-start { to { --chart-fade-start: var(--chart-fade); } }
+@keyframes chart-fade-end { from { --chart-fade-end: var(--chart-fade); } }

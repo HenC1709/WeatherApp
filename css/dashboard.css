@@ -1,0 +1,96 @@
+.dashboard { padding-block-start: clamp(1.45rem, 3vw, 2.85rem); }
+
+.dashboard-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .65rem 1.5rem;
+    margin-block-end: clamp(1rem, 2vw, 1.55rem);
+}
+
+.dashboard-heading h1 {
+    color: var(--forest);
+    font-family: var(--display);
+    font-size: clamp(3.15rem, 2rem + 4.5vw, 6.1rem);
+    font-weight: 400;
+    line-height: .88;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.dashboard-date {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    color: var(--muted);
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-date svg {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    color: var(--accent);
+}
+
+.dashboard-content {
+    display: grid;
+    gap: clamp(1.15rem, 2.4vw, 1.9rem);
+}
+
+.dashboard-content.is-loading { opacity: .72; }
+
+.forecast-grid {
+    display: grid;
+    align-items: start;
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 61rem) {
+    .forecast-grid {
+        align-items: stretch;
+        grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+    }
+}
+
+.weather-feedback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: .65rem;
+}
+
+.weather-feedback:has(.weather-status:not([hidden])) { margin-block-end: 1rem; }
+
+.weather-status {
+    display: flex;
+    flex: 1 1 19rem;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: .85rem 1rem;
+    border: 1px solid #c9d6c4;
+    border-radius: .85rem;
+    color: var(--forest);
+    background: #eaf0e3;
+}
+
+.weather-status[data-kind="error"] {
+    border-color: #e3c1b4;
+    color: #7c3624;
+    background: #fbebe4;
+}
+
+.weather-status svg { inline-size: 1.2em; block-size: 1.2em; margin-block-start: .15em; }
+
+.retry-button {
+    min-block-size: 2.75rem;
+    padding: .65rem 1rem;
+    border: 1px solid var(--forest);
+    border-radius: .7rem;
+    color: white;
+    background: var(--forest);
+    font-weight: 650;
+}
+
+.retry-button:hover { background: #143b2c; }
