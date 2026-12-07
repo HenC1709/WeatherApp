@@ -21,7 +21,6 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    align-content: start;
     gap: .35rem .5rem;
     color: var(--text);
     font-size: .875rem;
@@ -31,16 +30,13 @@
 }
 
 .highlight-label svg {
-    inline-size: 1.85rem;
-    block-size: 1.85rem;
-    padding: .33rem;
-    border-radius: .45rem;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
     color: var(--forest);
-    background: #eaf0e6;
 }
 
 .highlight-value {
-    margin-block: .65rem .2rem;
+    margin-block: .8rem .25rem;
     color: var(--forest);
     font: 400 clamp(1.55rem, 1.2rem + .9vw, 2.25rem) / 1 var(--display);
     font-variant-numeric: lining-nums tabular-nums;

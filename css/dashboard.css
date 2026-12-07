@@ -1,4 +1,4 @@
-.dashboard { padding-block-start: clamp(1.45rem, 3vw, 2.85rem); }
+.dashboard { padding-block-start: clamp(1.3rem, 2.8vw, 2.65rem); }
 
 .dashboard-heading {
     display: flex;
@@ -6,13 +6,13 @@
     justify-content: space-between;
     align-items: baseline;
     gap: .65rem 1.5rem;
-    margin-block-end: clamp(1rem, 2vw, 1.55rem);
+    margin-block-end: clamp(1rem, 2vw, 1.6rem);
 }
 
 .dashboard-heading h1 {
     color: var(--forest);
     font-family: var(--display);
-    font-size: clamp(3.15rem, 2rem + 4.5vw, 6.1rem);
+    font-size: clamp(3rem, 2.05rem + 3.6vw, 5.3rem);
     font-weight: 400;
     line-height: .88;
     letter-spacing: -.02em;
@@ -39,8 +39,6 @@
     gap: clamp(1.15rem, 2.4vw, 1.9rem);
 }
 
-.dashboard-content.is-loading { opacity: .72; }
-
 .forecast-grid {
     display: grid;
     align-items: start;
@@ -50,7 +48,7 @@
 @media (min-width: 61rem) {
     .forecast-grid {
         align-items: stretch;
-        grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
     }
 }
 
@@ -61,11 +59,11 @@
     gap: .65rem;
 }
 
-.weather-feedback:has(.weather-status:not([hidden])) { margin-block-end: 1rem; }
+.weather-feedback:has(.weather-status) { margin-block-end: 1rem; }
+.weather-announcement:has(.weather-status) { flex: 1 1 19rem; }
 
 .weather-status {
     display: flex;
-    flex: 1 1 19rem;
     align-items: flex-start;
     gap: .7rem;
     padding: .85rem 1rem;

@@ -10,15 +10,15 @@
     color-scheme: light;
     font-family: "Segoe UI", system-ui, sans-serif;
     --background: #f5f2e9;
-    --surface: #fffcf5;
+    --surface: #fffdf7;
     --text: #212a24;
-    --muted: #565f54;
-    --border: #dcd9ca;
+    --muted: #505b51;
+    --border: #dfdacc;
     --accent: #98462b;
     --forest: #1c4b39;
     --focus: #98462b;
     --display: "Instrument Serif", Georgia, serif;
-    --radius: 22px;
+    --radius: 1rem;
     --shell: 78rem;
     --gutter: clamp(.8rem, 3.2vw, 2.25rem);
 }
@@ -27,7 +27,7 @@ body {
     min-block-size: 100vh;
     margin: 0;
     color: var(--text);
-    background: radial-gradient(ellipse at 84% 0%, #edeee1, transparent 36rem), var(--background);
+    background: var(--background);
     font-size: 1rem;
     line-height: 1.5;
 }
@@ -36,8 +36,8 @@ body {
 [hidden] { display: none !important; }
 a { color: inherit; }
 button, input { font: inherit; }
-button:not(:disabled) { cursor: pointer; }
-button:disabled { cursor: wait; }
+button { cursor: pointer; }
+button:is(:disabled, [aria-disabled="true"]) { cursor: wait; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 ::selection { color: white; background: var(--forest); }
@@ -47,7 +47,7 @@ button:disabled { cursor: wait; }
     margin-inline: auto;
 }
 
-.wx-icon, [data-icon] > svg { display: inline-block; flex: none; vertical-align: middle; }
+.wx-icon { display: inline-block; flex: none; vertical-align: middle; }
 .wx-icon-sun { stroke: #ae531f; }
 .wx-icon-rain { stroke: #346b65; }
 

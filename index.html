@@ -6,108 +6,11 @@
   <meta name="theme-color" content="#f5f2e9">
   <meta name="description" content="Consulta el tiempo actual y el pronóstico de cualquier ciudad con Cielo.">
   <title>Cielo | El tiempo</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/header.css">
-  <link rel="stylesheet" href="css/dashboard.css">
-  <link rel="stylesheet" href="css/current.css">
-  <link rel="stylesheet" href="css/forecast.css">
-  <link rel="stylesheet" href="css/hourly.css">
-  <link rel="stylesheet" href="css/details.css">
-  <script defer src="js/icons.js"></script>
-  <script defer src="js/weather-format.js"></script>
-  <script defer src="js/weather-api.js"></script>
-  <script defer src="js/hourly-chart.js"></script>
-  <script defer src="js/weather-view.js"></script>
-  <script defer src="js/city-search.js"></script>
-  <script defer src="js/app.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
-
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="./index.html" aria-label="Cielo, inicio">
-        <span class="brand-mark" data-icon="cloud-sun"></span>
-        <span>Cielo</span>
-      </a>
-
-      <form id="city-form" class="search-form" role="search" aria-label="Buscar ciudad">
-        <label class="sr-only" for="city-search">Ciudad</label>
-        <div class="search-field">
-          <button class="search-button" type="submit" aria-label="Buscar" title="Buscar">
-            <span data-icon="search"></span>
-          </button>
-          <input id="city-search" name="city" type="search" placeholder="Buscar una ciudad"
-            role="combobox" aria-autocomplete="list" aria-controls="city-suggestions"
-            aria-expanded="false" autocomplete="off" maxlength="100">
-        </div>
-        <ul id="city-suggestions" class="city-suggestions" role="listbox" aria-label="Ciudades encontradas" hidden></ul>
-        <p id="search-status" class="search-status" role="status" hidden></p>
-      </form>
-
-      <div class="header-actions">
-        <button id="locate" class="location-button" type="button" aria-label="Usar mi ubicación" title="Usar mi ubicación">
-          <span data-icon="location"></span><span>Mi ubicación</span>
-        </button>
-        <div class="unit-switch" role="group" aria-label="Unidad de temperatura">
-          <button class="unit-button" type="button" data-unit="C" aria-label="Grados Celsius" aria-pressed="true">°C</button>
-          <button class="unit-button" type="button" data-unit="F" aria-label="Grados Fahrenheit" aria-pressed="false">°F</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" class="shell dashboard">
-    <div class="dashboard-heading">
-      <h1>El tiempo</h1>
-      <p id="dashboard-date" class="dashboard-date" hidden><span data-icon="clock"></span><span id="local-time"></span></p>
-    </div>
-    <div class="weather-feedback">
-      <p id="weather-status" class="weather-status" role="status">Cargando el pronóstico…</p>
-      <button id="retry" class="retry-button" type="button" hidden>Reintentar</button>
-    </div>
-    <noscript><p>Activa JavaScript para consultar el pronóstico.</p></noscript>
-
-    <div id="weather-content" class="dashboard-content" hidden>
-      <section class="current-card" aria-label="Estado actual del tiempo">
-        <picture class="hero-scene">
-          <source media="(max-width: 37rem)" srcset="assets/montana-retrato.webp" width="640" height="800">
-          <img src="assets/cloudscape.webp" srcset="assets/montana-768.webp 768w, assets/montana-1536.webp 1536w"
-            sizes="(min-width: 82rem) 78rem, 96vw" width="1536" height="512" alt="" fetchpriority="high">
-        </picture>
-        <div id="current-weather"></div>
-      </section>
-
-      <div class="forecast-grid">
-        <section class="forecast-card hourly-card" aria-labelledby="hourly-title">
-          <div class="section-heading">
-            <span class="section-icon" data-icon="clock"></span>
-            <h2 id="hourly-title">Por hora</h2>
-            <span class="section-meta">12 horas</span>
-          </div>
-          <div id="hourly-forecast" tabindex="0" role="region" aria-label="Horas del pronóstico"></div>
-        </section>
-        <section class="forecast-card daily-card" aria-labelledby="daily-title">
-          <div class="section-heading">
-            <span class="section-icon" data-icon="calendar"></span>
-            <h2 id="daily-title">Próximos 7 días</h2>
-          </div>
-          <div id="daily-forecast"></div>
-        </section>
-      </div>
-
-      <section class="highlights-section" aria-labelledby="details-title">
-        <div class="section-heading">
-          <h2 id="details-title">Detalles del tiempo</h2>
-        </div>
-        <div id="weather-highlights"></div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer shell">
-    <p>Datos meteorológicos de <a href="https://open-meteo.com/">Open-Meteo</a></p>
-  </footer>
+  <div id="root"></div>
+  <noscript><p>Activa JavaScript para consultar el pronóstico.</p></noscript>
+  <script type="module" src="./js/main.jsx"></script>
 </body>
 </html>

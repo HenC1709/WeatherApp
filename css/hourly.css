@@ -6,23 +6,23 @@
 #hourly-forecast {
     position: relative;
     overflow-x: auto;
-    margin-block: auto;
+    margin-block: 0 auto;
     padding-block-end: .65rem;
     scrollbar-color: #8d9a85 #efebdf;
     scroll-snap-type: inline proximity;
 }
 
 .hourly-chart {
-    --hour-width: 4.65rem;
-    --plot-offset: 2.75rem;
-    --plot-height: 7.25rem;
+    --hour-width: 4.2rem;
+    --plot-offset: 2.5rem;
+    --plot-height: clamp(7.5rem, 26cqi, 11rem);
     position: relative;
 }
 
 @container hourly (min-width: 39rem) {
     .hourly-chart {
         --hour-width: 3.25rem;
-        --plot-height: clamp(7.25rem, 24cqi, 10.5rem);
+        --plot-height: clamp(8rem, 28cqi, 12.75rem);
     }
 }
 
@@ -46,7 +46,7 @@
 }
 
 .hourly-item:last-child { border: 0; }
-.hourly-item--current { border-radius: .75rem; background: #e9efe5; }
+.hourly-item--current { border-radius: .5rem; background: #e9efe5; }
 .hourly-item .hourly-time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .hourly-item--current .hourly-time { color: var(--forest); font-weight: 700; }
 .hourly-temperature { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
